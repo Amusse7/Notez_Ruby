@@ -79,8 +79,8 @@ notez/
 │   │   ├── activity/
 │   │   └── home/
 │   │
-│   ├── assets/
-│       ├── builds/                # compiled Tailwind output
+│   └── assets/
+│       ├── builds/                  # compiled Tailwind output
 │       └── stylesheets/
 │           └── application.tailwind.css
 │
