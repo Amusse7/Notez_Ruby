@@ -4,7 +4,7 @@ gem "devise"
 
 gem "pg_search"  # for nice full-text search later
 
-gem "tailwindcss-rails", "~> 2.6"
+gem "tailwindcss-rails", "~> 4.4"
 
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
