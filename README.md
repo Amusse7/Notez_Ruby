@@ -80,9 +80,9 @@ notez/
 │ │ └── home/
 │ │
 │ ├── assets/
-│ │ ├── build/ ← compiled Tailwind output
-│ │ └── stylesheets/
-│ │ └── application.tailwind.css
+│ ├── builds/ # compiled Tailwind output
+│ └── stylesheets/
+│ └── application.tailwind.css
 │
 ├── config/
 │ ├── routes.rb
