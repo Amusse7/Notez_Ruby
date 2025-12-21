@@ -1,0 +1,41 @@
+<%= form_with model: @client, local: true do |f| %>
+  <% if @client.errors.any? %>
+    <div style="color: red;">
+      <h2><%= pluralize(@client.errors.count, "error") %> prohibited this client from being saved:</h2>
+      <ul>
+        <% @client.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :company %><br>
+    <%= f.text_field :company %>
+  </div>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :phone %><br>
+    <%= f.telephone_field :phone %>
+  </div>
+
+  <div>
+    <%= f.label :status %><br>
+    <%= f.select :status, Client.statuses.keys.map { |s| [s.capitalize, s] } %>
+  </div>
+
+  <div style="margin-top: 1rem;">
+    <%= f.submit %>
+  </div>
+<% end %>

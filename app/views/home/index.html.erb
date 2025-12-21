@@ -1,0 +1,9 @@
+<h1>Client Notes App</h1>
+
+<% if user_signed_in? %>
+  <p>Welcome, <%= current_user.name || current_user.email %>!</p>
+  <%= link_to "View Clients", clients_path %>
+<% else %>
+  <%= link_to "Sign up", new_user_registration_path %> |
+  <%= link_to "Log in", new_user_session_path %>
+<% end %>

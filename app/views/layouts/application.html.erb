@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Notez – Client Notes</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- This is the important part: load the compiled Tailwind CSS -->
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "inter-font", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  </head>
+
+  <body class="bg-slate-100 min-h-screen">
+    <header class="bg-white shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 text-white font-bold text-lg">
+            N
+          </span>
+          <span class="font-semibold text-slate-800">Notez</span>
+        </div>
+
+        <nav class="flex items-center gap-4 text-sm">
+          <% if user_signed_in? %>
+            <span class="text-slate-600">
+              <%= current_user.name || current_user.email %>
+            </span>
+
+            <%= link_to "Home", root_path, class: "text-slate-600 hover:text-slate-900" %>
+            <%= link_to "Clients", clients_path, class: "text-slate-600 hover:text-slate-900" %>
+            <%= link_to "Activity", activity_path, class: "text-slate-600 hover:text-slate-900" %>
+
+            <%= button_to "Log out",
+              destroy_user_session_path,
+              method: :delete,
+              class: "inline-flex items-center rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700" %>
+
+          <% else %>
+            <%= link_to "Sign up",
+                        new_user_registration_path,
+                        class: "inline-flex items-center rounded-md bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500" %>
+            <%= link_to "Log in",
+                        new_user_session_path,
+                        class: "text-slate-600 hover:text-slate-900 text-sm" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-6">
+      <% if notice %>
+        <div class="mb-4 rounded-md bg-emerald-50 border border-emerald-200 px-4 py-2 text-sm text-emerald-800">
+          <%= notice %>
+        </div>
+      <% end %>
+
+      <% if alert %>
+        <div class="mb-4 rounded-md bg-red-50 border border-red-200 px-4 py-2 text-sm text-red-800">
+          <%= alert %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

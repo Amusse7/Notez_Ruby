@@ -1,0 +1,87 @@
+<div class="mb-6 flex items-center justify-between">
+  <div>
+    <p class="text-xs uppercase tracking-wide text-slate-400">Client</p>
+    <h1 class="text-2xl font-semibold text-slate-800"><%= @client.name %></h1>
+    <p class="text-sm text-slate-500">
+      <%= @client.company.presence || "No company set" %>
+    </p>
+  </div>
+
+  <div class="flex gap-2">
+    <%= link_to "Edit",
+                edit_client_path(@client),
+                class: "inline-flex items-center rounded-md border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+    <%= link_to "Back to Clients",
+                clients_path,
+                class: "inline-flex items-center rounded-md border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+  </div>
+</div>
+
+<div class="grid md:grid-cols-[1.2fr,0.8fr] gap-6">
+  <!-- Left: notes timeline -->
+  <section class="rounded-lg bg-white p-4 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-sm font-semibold text-slate-800">Notes</h2>
+      <p class="text-xs text-slate-500"><%= @notes.count %> total</p>
+    </div>
+
+    <% if @notes.any? %>
+      <ul class="space-y-3">
+        <% @notes.each do |note| %>
+          <li class="rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
+            <div class="flex items-center justify-between mb-1">
+              <span class="inline-flex items-center rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-white">
+                <%= note.note_type.capitalize %>
+              </span>
+              <span class="text-[11px] text-slate-500">
+                <%= note.created_at.strftime("%Y-%m-%d %H:%M") %>
+              </span>
+            </div>
+
+            <div class="text-sm text-slate-800 whitespace-pre-wrap">
+              <%= note.content %>
+            </div>
+
+            <div class="mt-2 text-[11px] text-slate-500 flex gap-3">
+              <%= link_to "Edit",
+                          edit_client_note_path(@client, note),
+                          class: "hover:underline" %>
+              <%= link_to "Delete",
+                          client_note_path(@client, note),
+                          data: { turbo_method: :delete, turbo_confirm: "Delete this note?" },
+                          class: "text-red-600 hover:underline" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-slate-500">No notes yet. Add your first note on the right.</p>
+    <% end %>
+  </section>
+
+  <!-- Right: client info + new note form -->
+  <section class="space-y-4">
+    <div class="rounded-lg bg-white p-4 shadow-sm">
+      <h2 class="text-sm font-semibold text-slate-800 mb-2">Details</h2>
+      <dl class="text-sm text-slate-600 space-y-1">
+        <div class="flex justify-between">
+          <dt class="text-slate-500">Email</dt>
+          <dd><%= @client.email.presence || "—" %></dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-slate-500">Phone</dt>
+          <dd><%= @client.phone.presence || "—" %></dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-slate-500">Status</dt>
+          <dd class="capitalize"><%= @client.status %></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="rounded-lg bg-white p-4 shadow-sm">
+      <h2 class="text-sm font-semibold text-slate-800 mb-2">Add a new note</h2>
+      <%= render "notes/form", client: @client, note: @note %>
+    </div>
+  </section>
+</div>

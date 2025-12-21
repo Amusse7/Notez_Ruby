@@ -1,0 +1,35 @@
+<%= form_with model: [client, note], local: true, class: "space-y-3" do |f| %>
+  <% if note.errors.any? %>
+    <div class="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800 mb-2">
+      <p class="font-semibold mb-1">
+        <%= pluralize(note.errors.count, "error") %> prevented this note from saving:
+      </p>
+      <ul class="list-disc list-inside">
+        <% note.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <label class="block text-xs font-medium text-slate-600 mb-1">Type</label>
+    <%= f.select :note_type,
+                 Note.note_types.keys.map { |t| [t.capitalize, t] },
+                 {},
+                 class: "block w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm shadow-sm focus:border-sky-500 focus:ring-sky-500" %>
+  </div>
+
+  <div>
+    <label class="block text-xs font-medium text-slate-600 mb-1">Content</label>
+    <%= f.text_area :content,
+                    rows: 4,
+                    placeholder: "E.g. Called client, discussed onboarding, next steps…",
+                    class: "block w-full rounded-md border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-sky-500 focus:ring-sky-500" %>
+  </div>
+
+  <div>
+    <%= f.submit "Save note",
+                 class: "inline-flex items-center rounded-md bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500" %>
+  </div>
+<% end %>

@@ -1,0 +1,80 @@
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-800">Clients</h1>
+    <p class="text-sm text-slate-500">Manage your relationships and quickly jump into recent notes.</p>
+  </div>
+
+  <%= link_to "New Client",
+              new_client_path,
+              class: "inline-flex items-center rounded-md bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-500" %>
+</div>
+
+<div class="mb-4 rounded-lg bg-white p-4 shadow-sm">
+  <%= form_with url: clients_path, method: :get, local: true, class: "flex flex-wrap gap-4 items-end" do %>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Search</label>
+      <%= text_field_tag :q,
+                         @q,
+                         placeholder: "Name or company",
+                         class: "mt-1 block w-48 rounded-md border border-slate-300 px-3 py-1.5 text-sm shadow-sm focus:border-sky-500 focus:ring-sky-500" %>
+    </div>
+
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Status</label>
+      <%= select_tag :status,
+          options_for_select(
+            [["All", ""],
+             ["Lead", "lead"],
+             ["Active", "active"],
+             ["Archived", "archived"]],
+            @status
+          ),
+          class: "mt-1 block w-40 rounded-md border border-slate-300 px-3 py-1.5 text-sm shadow-sm focus:border-sky-500 focus:ring-sky-500" %>
+    </div>
+
+    <div class="flex gap-2">
+      <%= submit_tag "Filter",
+                     class: "inline-flex items-center rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700" %>
+      <%= link_to "Clear",
+                  clients_path,
+                  class: "inline-flex items-center rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="grid gap-3">
+  <% @clients.each do |client| %>
+    <div class="rounded-lg bg-white p-4 shadow-sm flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-semibold text-slate-800">
+            <%= link_to client.name, client, class: "hover:underline" %>
+          </h2>
+          <span class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+            <%= client.status.capitalize %>
+          </span>
+        </div>
+        <p class="text-xs text-slate-500">
+          <%= client.company.presence || "No company set" %>
+        </p>
+        <p class="mt-1 text-xs text-slate-500">
+          <%= client.email %> · <%= client.phone %>
+        </p>
+      </div>
+
+      <div class="flex gap-2 text-xs">
+        <%= link_to "Edit",
+                    edit_client_path(client),
+                    class: "rounded-md border border-slate-200 px-3 py-1 text-slate-700 hover:bg-slate-50" %>
+        <%= link_to "Delete",
+                    client,
+                    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                    class: "rounded-md border border-red-200 px-3 py-1 text-red-700 hover:bg-red-50" %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @clients.empty? %>
+    <p class="text-sm text-slate-500">No clients yet. Create your first one!</p>
+  <% end %>
+</div>
