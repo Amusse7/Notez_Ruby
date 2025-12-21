@@ -58,44 +58,42 @@ Notez is a lightweight CRM-style application that lets users manage clients, rec
 ## 📂 Project Structure
 
 notez/
-├── app/
-│   ├── controllers/
-│   │   ├── application_controller.rb
-│   │   ├── clients_controller.rb
-│   │   ├── notes_controller.rb
-│   │   └── activity_controller.rb
-│   │
-│   ├── models/
-│   │   ├── user.rb
-│   │   ├── client.rb
-│   │   ├── note.rb
-│   │   ├── tag.rb
-│   │   └── client_tag.rb
-│   │
-│   ├── views/
-│   │   ├── layouts/
-│   │   ├── clients/
-│   │   ├── notes/
-│   │   ├── activity/
-│   │   └── home/
-│   │
-│   └── assets/
-│       ├── builds/                  # compiled Tailwind output
-│       └── stylesheets/
-│           └── application.tailwind.css
-│
-├── config/
-│   ├── routes.rb
-│   ├── database.yml
-│   └── environments/
-│
-├── db/
-│   ├── migrate/
-│   └── seeds.rb
-│
-├── Gemfile
-├── Rakefile
-└── README.md
+  app/
+    controllers/
+      application_controller.rb
+      clients_controller.rb
+      notes_controller.rb
+      activity_controller.rb
+    models/
+      user.rb
+      client.rb
+      note.rb
+      tag.rb
+      client_tag.rb
+    views/
+      layouts/
+      clients/
+      notes/
+      activity/
+      home/
+    assets/
+      builds/
+      stylesheets/
+        application.tailwind.css
+
+  config/
+    routes.rb
+    database.yml
+    environments/
+
+  db/
+    migrate/
+    seeds.rb
+
+  Gemfile
+  Rakefile
+  README.md
+
 
 
 ---
